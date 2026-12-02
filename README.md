@@ -1,27 +1,8 @@
-# QuickExam - Online Test & Automated Grading System
+QuickExam — Online Examination & Auto-Grading Platform | MongoDB, Express.js, React.js, Node.js, Tailwind CSS, JWT, Zod
 
-QuickExam is a secure, server-authoritative online examination platform built on the MERN stack.
+* Built a full-stack online assessment portal featuring role-based access (Admin, Teacher, Student) and real-time anti-cheating checks using Page Visibility and Fullscreen APIs to detect tab switches and fullscreen exits, trigger warnings, log violation timestamps for faculty review, and strip answer keys from client responses.
+* Enforced server-authoritative deadlines (HTTP 403 on expired updates) paired with a node-cron background job to auto-submit and grade abandoned or timed-out attempts, preventing client-side clock manipulation.
+* Implemented debounced PATCH auto-save with state recovery across page reloads and network drops, per-student question shuffling, and a 3-mode automated grading engine (negative marking, zero penalty, and per-question custom scoring) bounded by a zero-floor score rule.
+* Hardened APIs and data integrity with JWT/bcrypt authentication, Zod input validation, attempt-ownership checks, compound MongoDB indexes, and Helmet/rate-limiting middleware.
 
-## Key Features
-- **Authoritative Clock**: Prevents client clock tampering by managing timers and immutable deadlines on the backend.
-- **3 Flexible Grading Schemes**: Standard Negative Marking, Zero Penalty, and Per-Question Custom Weighting with a guaranteed score floor ($Score \ge 0$).
-- **Anti-Cheat Integrity Telemetry**: Tracks fullscreen exits and tab switches via HTML5 Visibility API.
-- **Auto-Submit Sweeper**: Background cron job sweeps orphaned/expired sessions.
-- **Answer Key Security**: Strips `correctIndex` from student payloads via Mongoose projection.
 
-## Quick Start
-
-### 1. Backend Setup
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-### 2. Frontend Setup
-```bash
-cd frontend
-npm install
-npm run dev
-```
-# quickexam_full
